@@ -1,0 +1,2666 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SPIRA · KARMA" />
+  <meta name="theme-color" content="#05060B" id="meta-theme-color" />
+  <meta name="description" content="SPIRA · KARMA — Souffle, Présence & Conscience. Cohérence cardiaque, méditation superconsciente et rituels karmiques." />
+  <title>SPIRA · KARMA — Souffle, Présence &amp; Conscience</title>
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM — ETHEREAL ORGANIC LUXURY DARK UI
+       ========================================================================== */
+    :root {
+      --bg-base: #05060B;
+      --bg-glass: rgba(14, 16, 26, 0.58);
+      --bg-card: rgba(255, 255, 255, 0.042);
+      --bg-card-hover: rgba(255, 255, 255, 0.078);
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text-primary: #F5F6FA;
+      --text-secondary: #9CA3B5;
+      --text-muted: #646B7D;
+
+      /* Palette par défaut : Point Zéro (Émeraude / Cyan) */
+      --accent-1: #2DD4BF;
+      --accent-2: #10B981;
+      --accent-3: #38BDF8;
+      --accent-glow: rgba(45, 212, 191, 0.30);
+      --accent-soft: rgba(45, 212, 191, 0.13);
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+
+      --radius-sm: 14px;
+      --radius-md: 20px;
+      --radius-lg: 28px;
+      --radius-pill: 9999px;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Palettes dynamiques */
+    body[data-palette="point-zero"] {
+      --accent-1: #2DD4BF;
+      --accent-2: #10B981;
+      --accent-3: #38BDF8;
+      --accent-glow: rgba(45, 212, 191, 0.30);
+      --accent-soft: rgba(45, 212, 191, 0.13);
+    }
+    body[data-palette="karma"] {
+      --accent-1: #EAB308;
+      --accent-2: #A855F7;
+      --accent-3: #FDE047;
+      --accent-glow: rgba(234, 179, 8, 0.30);
+      --accent-soft: rgba(168, 85, 247, 0.15);
+    }
+    body[data-palette="feu"] {
+      --accent-1: #F59E0B;
+      --accent-2: #F97316;
+      --accent-3: #FCD34D;
+      --accent-glow: rgba(245, 158, 11, 0.30);
+      --accent-soft: rgba(245, 158, 11, 0.14);
+    }
+    body[data-palette="nuit"] {
+      --accent-1: #818CF8;
+      --accent-2: #6366F1;
+      --accent-3: #C084FC;
+      --accent-glow: rgba(129, 140, 248, 0.30);
+      --accent-soft: rgba(129, 140, 248, 0.14);
+    }
+
+    /* Mode Nuit Rouge OLED (Zéro lumière bleue) */
+    body.oled-red {
+      --bg-base: #000000;
+      --bg-glass: rgba(14, 2, 2, 0.88);
+      --bg-card: rgba(220, 38, 38, 0.06);
+      --bg-card-hover: rgba(220, 38, 38, 0.13);
+      --border-subtle: rgba(220, 38, 38, 0.24);
+      --border-strong: rgba(220, 38, 38, 0.45);
+      --text-primary: #FCA5A5;
+      --text-secondary: #B91C1C;
+      --text-muted: #7F1D1D;
+      --accent-1: #DC2626 !important;
+      --accent-2: #991B1B !important;
+      --accent-3: #EF4444 !important;
+      --accent-glow: rgba(220, 38, 38, 0.35) !important;
+      --accent-soft: rgba(220, 38, 38, 0.16) !important;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+      overscroll-behavior: none;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .serif { font-family: var(--font-serif); }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Aurora Mesh cosmique animé en arrière-plan */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .aurora-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.22;
+      will-change: transform;
+      transition: background 0.8s ease;
+    }
+    .aurora-blob.b1 {
+      width: 55vmax; height: 55vmax;
+      top: -20vmax; left: -15vmax;
+      background: var(--accent-1);
+      animation: drift1 22s ease-in-out infinite alternate;
+    }
+    .aurora-blob.b2 {
+      width: 48vmax; height: 48vmax;
+      bottom: -20vmax; right: -10vmax;
+      background: var(--accent-2);
+      animation: drift2 26s ease-in-out infinite alternate;
+    }
+    body.oled-red .aurora-bg { display: none; }
+
+    @keyframes drift1 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(8vmax, 6vmax) scale(1.12); }
+    }
+    @keyframes drift2 {
+      from { transform: translate(0, 0) scale(1.05); }
+      to { transform: translate(-7vmax, -5vmax) scale(0.95); }
+    }
+
+    /* ==========================================================================
+       2. ARCHITECTURE RESPONSIVE : PORTRAIT & SPLIT-SCREEN CINÉMA PAYSAGE
+       ========================================================================== */
+    .app-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Barre supérieure flottante */
+    .top-bar {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(var(--safe-top) + 10px) calc(var(--safe-right) + 16px) 10px calc(var(--safe-left) + 16px);
+      background: linear-gradient(to bottom, rgba(5,6,11,0.82), rgba(5,6,11,0));
+      flex-shrink: 0;
+    }
+    body.oled-red .top-bar { background: rgba(0,0,0,0.92); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-sigil {
+      width: 26px; height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, var(--accent-3), var(--accent-1) 55%, var(--accent-2));
+      box-shadow: 0 0 18px var(--accent-glow);
+      position: relative;
+    }
+    .brand-sigil::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.75);
+    }
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-size: 0.68rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-glass);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .chip-btn:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+    .chip-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+    }
+
+    /* Corps principal : en Portrait, la scène est masquée hors séance (ou mini-hero) et s'ouvre en plein écran en séance.
+       En Paysage / Desktop, Split-Screen permanent ! */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Scène Canvas 60 FPS */
+    .cinema-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: var(--bg-base);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .cinema-stage.session-open {
+      display: flex;
+    }
+
+    #main-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Panneau de contenu scrollable */
+    .content-panel {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 6px calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 96px) calc(var(--safe-left) + 16px);
+    }
+
+    /* Dock flottant en pilule (Portrait) */
+    .bottom-dock {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--safe-bottom) + 12px);
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(12, 14, 24, 0.78);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
+      max-width: calc(100vw - 24px);
+    }
+    body.oled-red .bottom-dock { background: rgba(10, 0, 0, 0.94); }
+
+    .dock-item {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.66rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+      min-width: 58px;
+    }
+    .dock-item svg { width: 19px; height: 19px; stroke-width: 1.75; }
+    .dock-item.active {
+      background: var(--accent-soft);
+      color: var(--accent-1);
+    }
+
+    /* Rail vertical (Paysage & Desktop) */
+    .side-rail {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: calc(68px + var(--safe-right));
+      padding: 12px var(--safe-right) 12px 8px;
+      background: rgba(8, 10, 18, 0.65);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-left: 1px solid var(--border-subtle);
+      flex-shrink: 0;
+    }
+    .side-rail .dock-item {
+      min-width: 52px;
+      padding: 9px 6px;
+      border-radius: 16px;
+    }
+
+    /* SPLIT-SCREEN CINÉMA : PAYSAGE IPHONE ET GRANDS ÉCRANS */
+    @media (min-width: 900px), (orientation: landscape) and (max-height: 620px) {
+      .bottom-dock { display: none; }
+      .side-rail { display: flex; }
+
+      .cinema-stage {
+        position: relative;
+        inset: auto;
+        z-index: 10;
+        display: flex !important;
+        flex: 0 0 56%;
+        height: 100%;
+        border-right: 1px solid var(--border-subtle);
+        background: radial-gradient(circle at center, rgba(255,255,255,0.02), transparent 70%);
+      }
+      .cinema-stage.fullscreen-zen {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        flex: none;
+        width: 100vw;
+        height: 100dvh;
+        background: var(--bg-base);
+        border-right: none;
+      }
+
+      .content-panel {
+        flex: 1;
+        padding: 12px 18px calc(var(--safe-bottom) + 24px) 18px;
+      }
+    }
+
+    /* ==========================================================================
+       3. ÉLÉMENTS DE LA SCÈNE CINÉMA (HUD, SOUS-TITRES, CONTRÔLES)
+       ========================================================================== */
+    .stage-top {
+      position: relative;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(var(--safe-top) + 12px) 16px 8px;
+      transition: opacity 0.6s ease;
+    }
+    @media (min-width: 900px), (orientation: landscape) and (max-height: 620px) {
+      .stage-top { padding-top: 12px; }
+      .cinema-stage.fullscreen-zen .stage-top { padding-top: calc(var(--safe-top) + 12px); }
+    }
+
+    .stage-meta { text-align: center; flex: 1; padding: 0 8px; }
+    .stage-title { font-size: 1.02rem; font-weight: 600; }
+    .stage-sub { font-size: 0.76rem; color: var(--text-secondary); margin-top: 2px; }
+
+    .stage-center-hud {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .phase-word {
+      font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85);
+    }
+    .phase-timer {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    }
+    .poetic-subtitle {
+      position: absolute;
+      bottom: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(86%, 460px);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: rgba(245, 246, 250, 0.9);
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .poetic-subtitle.visible { opacity: 1; }
+
+    .stage-bottom {
+      position: relative;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px calc(var(--safe-bottom) + 14px);
+      transition: opacity 0.6s ease;
+    }
+
+    .stage-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    /* États Yeux Fermés & Zen */
+    .cinema-stage.dimmed .stage-top,
+    .cinema-stage.dimmed .stage-bottom { opacity: 0.1; }
+    .cinema-stage.zen-hidden .stage-top,
+    .cinema-stage.zen-hidden .stage-bottom { opacity: 0; pointer-events: none; }
+
+    /* ==========================================================================
+       4. COMPOSANTS UI GLASSMORPHISM
+       ========================================================================== */
+    .view { display: none; animation: fadeIn 0.3s var(--ease); }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-head { margin-bottom: 16px; }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .hero-desc {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .glass {
+      background: var(--bg-card);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      transition: all 0.25s var(--ease);
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      margin: 20px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Barre de durée */
+    .pill-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .pill-row::-webkit-scrollbar { display: none; }
+
+    .pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      font-size: 0.79rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s var(--ease);
+    }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-1);
+      color: var(--accent-1);
+    }
+
+    /* Cartes d'État Instantané */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .ritual-card {
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: all 0.25s var(--ease);
+    }
+    .ritual-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .ritual-card:active { transform: scale(0.985); }
+    .ritual-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ritual-name { font-size: 0.95rem; font-weight: 600; }
+    .ritual-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--accent-soft);
+      color: var(--accent-1);
+    }
+    .ritual-sub { font-size: 0.78rem; color: var(--text-primary); opacity: 0.85; }
+    .ritual-science { font-size: 0.73rem; color: var(--text-secondary); line-height: 1.35; }
+
+    /* Cartes Parcours Superconscients */
+    .journey-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .journey-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 500;
+    }
+    .journey-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .step-chip {
+      font-size: 0.73rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+    .journey-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Boutons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #05080D;
+      font-weight: 650;
+      font-size: 0.86rem;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 20px var(--accent-glow);
+      transition: all 0.2s var(--ease);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 9px 15px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .btn-ghost:hover { background: var(--bg-card-hover); border-color: var(--border-strong); }
+
+    /* Formulaires & Sliders */
+    .input, .select, .textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      outline: none;
+    }
+    .select option { background: #0B0E17; color: #F5F6FA; }
+    .textarea { resize: vertical; min-height: 68px; }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+    .slider-item label strong { color: var(--text-primary); }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.14);
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      box-shadow: 0 0 10px var(--accent-glow);
+      cursor: pointer;
+    }
+
+    /* Cartes Potentiel */
+    .potential-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: all 0.25s var(--ease);
+    }
+    .potential-card.selected {
+      border-color: var(--accent-1);
+      background: var(--accent-soft);
+      box-shadow: 0 0 24px var(--accent-glow);
+    }
+    .symbol-badge {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--accent-1);
+      flex-shrink: 0;
+    }
+
+    /* KPIs & Heatmap */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 600px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-val { font-size: 1.45rem; font-weight: 700; color: var(--accent-1); }
+    .kpi-lbl { font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px; }
+
+    .heatmap-scroll { overflow-x: auto; padding-bottom: 4px; }
+    .heatmap-grid {
+      display: grid;
+      grid-template-rows: repeat(7, 12px);
+      grid-auto-flow: column;
+      gap: 4px;
+      width: max-content;
+    }
+    .hm-cell {
+      width: 12px; height: 12px;
+      border-radius: 3px;
+      background: rgba(255,255,255,0.06);
+      cursor: pointer;
+    }
+    .hm-cell[data-lvl="1"] { background: rgba(45, 212, 191, 0.26); }
+    .hm-cell[data-lvl="2"] { background: rgba(45, 212, 191, 0.50); }
+    .hm-cell[data-lvl="3"] { background: rgba(45, 212, 191, 0.78); }
+    .hm-cell[data-lvl="4"] { background: #2DD4BF; }
+    body.oled-red .hm-cell[data-lvl="1"] { background: rgba(220,38,38,0.28); }
+    body.oled-red .hm-cell[data-lvl="2"] { background: rgba(220,38,38,0.52); }
+    body.oled-red .hm-cell[data-lvl="3"] { background: rgba(220,38,38,0.78); }
+    body.oled-red .hm-cell[data-lvl="4"] { background: #DC2626; }
+
+    /* ==========================================================================
+       5. TIROIR MIXEUR AUDIO, MODALE CHECK-IN & VERROUILLAGE POCHE OLED
+       ========================================================================== */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .drawer-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: min(100%, 420px);
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: rgba(12, 15, 24, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.7);
+    }
+    body.oled-red .modal-box { background: #090000; }
+
+    /* Verrouillage Poche OLED (Marche Superconsciente) */
+    .pocket-lock {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: #000000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(var(--safe-top) + 40px) 24px calc(var(--safe-bottom) + 40px);
+      text-align: center;
+    }
+    .pocket-lock.open { display: flex; }
+
+    .slide-track {
+      position: relative;
+      width: min(86vw, 310px);
+      height: 58px;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      touch-action: none;
+    }
+    .slide-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+    .slide-thumb {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--accent-1);
+      color: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: grab;
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(var(--safe-top) + 64px);
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 300;
+      background: rgba(14, 17, 28, 0.95);
+      border: 1px solid var(--accent-1);
+      color: var(--text-primary);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+    }
+    .switch {
+      position: relative;
+      width: 44px; height: 24px;
+      border-radius: 99px;
+      background: rgba(255,255,255,0.15);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 3px; left: 3px;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.25s ease;
+    }
+    .switch.on { background: var(--accent-1); }
+    .switch.on::after { transform: translateX(20px); }
+  </style>
+</head>
+<body data-palette="point-zero">
+  <div class="aurora-bg">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+  </div>
+
+  <div class="app-frame">
+    <!-- BARRE SUPÉRIEURE FLOTTANTE -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-sigil"></div>
+        <div>
+          <div class="brand-title">SPIRA · KARMA</div>
+          <div class="brand-sub">Souffle, Présence &amp; Conscience</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="chip-btn" id="btn-open-mixer" title="Mixeur Audio & Voix">Audio</button>
+        <button class="chip-btn" id="btn-toggle-oled" title="Mode Nuit Rouge OLED">OLED</button>
+        <button class="chip-btn" id="btn-quick-zen" title="Mode Zen Plein Écran">Zen</button>
+      </div>
+    </header>
+
+    <!-- ESPACE DE TRAVAIL (PORTRAIT OU SPLIT-SCREEN CINÉMA PAYSAGE) -->
+    <div class="workspace">
+      <!-- SCÈNE CANVAS 60 FPS (À GAUCHE EN PAYSAGE, PLEIN ÉCRAN EN PORTRAIT) -->
+      <section class="cinema-stage" id="cinema-stage">
+        <canvas id="main-canvas"></canvas>
+
+        <div class="stage-top">
+          <button class="chip-btn" id="btn-stage-close">✕</button>
+          <div class="stage-meta">
+            <div class="stage-title serif" id="stage-title">Point Zéro</div>
+            <div class="stage-sub" id="stage-sub">Prêt · Ambiance organique</div>
+          </div>
+          <button class="chip-btn" id="btn-stage-zen">Zen</button>
+        </div>
+
+        <div class="stage-center-hud">
+          <div class="phase-word serif" id="hud-phase">Respirez</div>
+          <div class="phase-timer tabular" id="hud-countdown">5.0 s</div>
+          <div class="poetic-subtitle" id="hud-subtitle"></div>
+        </div>
+
+        <div class="stage-bottom">
+          <div style="display:flex; gap:12px; font-size:0.82rem; color:var(--text-secondary);" class="tabular">
+            <span id="hud-remaining">05:00</span>
+            <span>·</span>
+            <span id="hud-rhythm">5.0 / 5.0 s</span>
+            <span id="hud-binaural-badge" style="color:var(--accent-1);"></span>
+          </div>
+          <div class="stage-controls">
+            <button class="chip-btn" id="btn-vis-cycle">Orbe</button>
+            <button class="chip-btn" id="btn-pace-down">-0.5s</button>
+            <button class="btn-primary" id="btn-play-pause" style="min-width:96px; padding:9px 16px;">Lancer</button>
+            <button class="chip-btn" id="btn-pace-up">+0.5s</button>
+            <button class="chip-btn" id="btn-next-step" style="display:none;">Étape ⏭</button>
+            <button class="chip-btn" id="btn-pocket-lock" style="display:none;">Poche</button>
+            <button class="chip-btn" id="btn-eyes-closed">Yeux fermés</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANNEAU DE CONTRÔLE VITRÉ SCROLLABLE -->
+      <main class="content-panel" id="content-panel">
+
+        <!-- ==================== 1. ONGLET SOUFFLE ==================== -->
+        <section id="view-souffle" class="view active">
+          <div class="hero-head">
+            <h1 class="hero-title">État Instantané</h1>
+            <p class="hero-desc">Choisis ton intention : le souffle, la lumière et la fréquence s'accordent en un geste.</p>
+          </div>
+
+          <div class="pill-row" id="duration-pills" style="margin-bottom:14px;">
+            <span style="font-size:0.76rem; color:var(--text-secondary);">Durée :</span>
+            <button class="pill" data-min="1">1m</button>
+            <button class="pill" data-min="3">3m</button>
+            <button class="pill active" data-min="5">5m</button>
+            <button class="pill" data-min="8">8m</button>
+            <button class="pill" data-min="10">10m</button>
+            <button class="pill" data-min="15">15m</button>
+            <button class="pill" data-min="20">20m</button>
+          </div>
+
+          <div class="grid-cards" id="intent-grid"></div>
+
+          <div class="section-label">
+            <span>Les 8 Souffles &amp; Rituels</span>
+            <span id="resonance-badge" class="tabular" style="color:var(--accent-1);">Point Zéro : 5.0s</span>
+          </div>
+          <div class="grid-cards" id="ritual-grid"></div>
+
+          <div class="section-label"><span>Atelier du Souffle (Éditeur 5 phases)</span></div>
+          <div class="glass">
+            <div class="slider-grid">
+              <div class="slider-item"><label><span>1. Inspi principale</span><strong id="v-i1" class="tabular">5.0 s</strong></label><input type="range" id="s-i1" min="1" max="12" step="0.5" value="5"></div>
+              <div class="slider-item"><label><span>2. Double inspi</span><strong id="v-i2" class="tabular">0.0 s</strong></label><input type="range" id="s-i2" min="0" max="4" step="0.5" value="0"></div>
+              <div class="slider-item"><label><span>3. Rétention pleine</span><strong id="v-hf" class="tabular">0.0 s</strong></label><input type="range" id="s-hf" min="0" max="12" step="0.5" value="0"></div>
+              <div class="slider-item"><label><span>4. Expiration</span><strong id="v-ex" class="tabular">5.0 s</strong></label><input type="range" id="s-ex" min="1" max="12" step="0.5" value="5"></div>
+              <div class="slider-item"><label><span>5. Rétention vide</span><strong id="v-he" class="tabular">0.0 s</strong></label><input type="range" id="s-he" min="0" max="12" step="0.5" value="0"></div>
+              <div class="slider-item"><label><span>Durée</span><strong id="v-dur" class="tabular">5 min</strong></label><input type="range" id="s-dur" min="1" max="30" step="1" value="5"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-top:8px;">
+              <span id="custom-summary" style="font-size:0.78rem; color:var(--text-secondary);" class="tabular">Cycle 10.0s · 6.0 / min</span>
+              <button class="btn-primary" id="btn-launch-custom">Lancer l'Atelier</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. ONGLET PARCOURS ==================== -->
+        <section id="view-parcours" class="view">
+          <div class="hero-head">
+            <h1 class="hero-title">Parcours Superconscients</h1>
+            <p class="hero-desc">Voyages guidés mêlant souffle, ondes cérébrales progressives, 8 centres énergétiques et karma.</p>
+          </div>
+          <div id="journeys-container"></div>
+        </section>
+
+        <!-- ==================== 3. ONGLET POTENTIEL ==================== -->
+        <section id="view-potentiel" class="view">
+          <div class="hero-head">
+            <h1 class="hero-title">Graine de Karma</h1>
+            <p class="hero-desc">Ta Carte de Potentiel active s'injecte automatiquement dans <em>L'Aube du Karma</em> et le <em>Film Mental</em>.</p>
+          </div>
+
+          <div id="potentials-list"></div>
+
+          <div class="section-label"><span>Nouvelle Carte de Potentiel</span></div>
+          <div class="glass" style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex; gap:8px;">
+              <input type="text" id="pot-symbol" class="input" maxlength="2" value="✦" placeholder="✦" style="width:62px; text-align:center; font-size:1.2rem;" />
+              <input type="text" id="pot-intention" class="input" placeholder="Intention claire (ex : Abondance & Liberté)" />
+            </div>
+            <input type="text" id="pot-anchor" class="input" placeholder="Phrase-ancre pour le Film Mental" />
+            <div style="font-size:0.76rem; color:var(--text-secondary);">Choisis 3 Émotions Élevées :</div>
+            <div class="pill-row" id="emotion-picker" style="flex-wrap:wrap; overflow:visible;"></div>
+            <button class="btn-primary" id="btn-save-potential" style="align-self:flex-start;">Créer &amp; Activer la Carte</button>
+          </div>
+        </section>
+
+        <!-- ==================== 4. ONGLET LABO ==================== -->
+        <section id="view-labo" class="view">
+          <div class="hero-head">
+            <h1 class="hero-title">Labo Physiologique</h1>
+            <p class="hero-desc">Mesure ta tolérance au CO₂, calibre ton Point Zéro et compose tes propres séquences.</p>
+          </div>
+
+          <!-- Test BOLT -->
+          <div class="glass" style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <strong>Test BOLT (Tolérance au CO₂)</strong>
+              <span id="bolt-display" class="tabular" style="font-size:1.5rem; font-weight:600; color:var(--accent-1);">0.0 s</span>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-secondary); margin:6px 0 12px; line-height:1.4;">
+              Après une expiration nasale normale, lance le chrono et arrête-le au <strong>premier</strong> signal involontaire d'envie de respirer.
+            </p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-primary" id="btn-bolt-toggle">Démarrer BOLT</button>
+              <button class="btn-ghost" id="btn-bolt-reset">Reset</button>
+            </div>
+            <div id="bolt-advice" style="font-size:0.78rem; color:var(--text-secondary); margin-top:10px;"></div>
+            <svg id="bolt-svg" width="100%" height="76" viewBox="0 0 300 76" style="margin-top:8px; background:rgba(0,0,0,0.22); border-radius:10px;"></svg>
+          </div>
+
+          <!-- Calibration Point Zéro -->
+          <div class="glass" style="margin-bottom:14px;">
+            <strong>Calibration de Résonance (Point Zéro)</strong>
+            <p style="font-size:0.78rem; color:var(--text-secondary); margin:5px 0 10px;">
+              Teste quelle cadence symétrique te procure le souffle le plus fluide :
+            </p>
+            <div class="pill-row" id="calib-pills" style="margin-bottom:12px;">
+              <button class="pill" data-sec="4.5">4.5 s</button>
+              <button class="pill active" data-sec="5.0">5.0 s</button>
+              <button class="pill" data-sec="5.5">5.5 s</button>
+              <button class="pill" data-sec="6.0">6.0 s</button>
+              <button class="pill" data-sec="6.5">6.5 s</button>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-ghost" id="btn-calib-test">Tester sur la scène</button>
+              <button class="btn-primary" id="btn-calib-save">Définir comme Point Zéro</button>
+            </div>
+          </div>
+
+          <!-- Constructeur de Séquences -->
+          <div class="glass">
+            <strong>Constructeur de Séquences</strong>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+              <input type="text" id="seq-name" class="input" placeholder="Nom de ta routine (ex : Rituel Soir)" />
+              <div style="display:flex; gap:6px;">
+                <select id="seq-proto" class="select" style="flex:1;"></select>
+                <input type="number" id="seq-min" class="input tabular" value="3" min="1" max="20" style="width:68px;" />
+                <button class="btn-ghost" id="btn-seq-add">+ Bloc</button>
+              </div>
+              <div id="seq-draft-chips" class="journey-steps"></div>
+              <button class="btn-primary" id="btn-seq-save" style="align-self:flex-start;">Sauvegarder la routine</button>
+            </div>
+            <div id="custom-seq-list" style="margin-top:14px; display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. ONGLET JOURNAL ==================== -->
+        <section id="view-journal" class="view">
+          <div class="hero-head">
+            <h1 class="hero-title">Journal &amp; Synchronicités</h1>
+            <p class="hero-desc">Suivi de ta présence, de ton calme intérieur et de tes signes du quotidien. 100 % local.</p>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="glass"><div class="kpi-val tabular" id="kpi-sess">0</div><div class="kpi-lbl">Séances</div></div>
+            <div class="glass"><div class="kpi-val tabular" id="kpi-mins">0</div><div class="kpi-lbl">Minutes</div></div>
+            <div class="glass"><div class="kpi-val tabular" id="kpi-streak">0 j</div><div class="kpi-lbl">Série</div></div>
+            <div class="glass"><div class="kpi-val tabular" id="kpi-delta">—</div><div class="kpi-lbl">Delta Calme</div></div>
+          </div>
+
+          <div class="glass" style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <strong style="font-size:0.86rem;">Constance (16 semaines)</strong>
+              <span id="hm-info" style="font-size:0.75rem; color:var(--text-secondary);">Touchez un jour</span>
+            </div>
+            <div class="heatmap-scroll"><div class="heatmap-grid" id="heatmap-grid"></div></div>
+          </div>
+
+          <div class="glass" style="margin-bottom:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; gap:8px;">
+              <strong style="font-size:0.86rem;">Carnet de Présence &amp; Synchronicités</strong>
+              <input type="text" id="journal-filter" class="input" placeholder="Filtrer…" style="width:130px; padding:6px 10px; font-size:0.78rem;" />
+            </div>
+            <div id="journal-entries" style="display:flex; flex-direction:column; gap:8px; font-size:0.82rem;"></div>
+          </div>
+
+          <div class="glass">
+            <strong style="font-size:0.86rem; display:block; margin-bottom:6px;">Préférences &amp; Souveraineté</strong>
+            <div class="toggle-row"><span>Check-in &amp; Carnet post-séance</span><button class="switch on" id="sw-checkin"></button></div>
+            <div class="toggle-row"><span>Voix-Off douce française</span><button class="switch on" id="sw-voice"></button></div>
+            <div class="toggle-row"><span>Vibrations haptiques</span><button class="switch on" id="sw-haptic"></button></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+              <button class="btn-ghost" id="btn-export">Exporter (.json)</button>
+              <button class="btn-ghost" id="btn-import">Importer (.json)</button>
+              <input type="file" id="file-import" accept=".json,application/json" style="display:none;" />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- RAIL VERTICAL (PAYSAGE & DESKTOP) -->
+      <nav class="side-rail" aria-label="Navigation latérale">
+        <button class="dock-item active" data-tab="souffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Souffle</span></button>
+        <button class="dock-item" data-tab="parcours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg><span>Parcours</span></button>
+        <button class="dock-item" data-tab="potentiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg><span>Potentiel</span></button>
+        <button class="dock-item" data-tab="labo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg><span>Labo</span></button>
+        <button class="dock-item" data-tab="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Journal</span></button>
+      </nav>
+    </div>
+
+    <!-- DOCK FLOTTANT EN PILULE (PORTRAIT IPHONE) -->
+    <nav class="bottom-dock" aria-label="Navigation mobile">
+      <button class="dock-item active" data-tab="souffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg><span>Souffle</span></button>
+      <button class="dock-item" data-tab="parcours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg><span>Parcours</span></button>
+      <button class="dock-item" data-tab="potentiel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg><span>Potentiel</span></button>
+      <button class="dock-item" data-tab="labo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/></svg><span>Labo</span></button>
+      <button class="dock-item" data-tab="journal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Journal</span></button>
+    </nav>
+  </div>
+
+  <!-- MODALE MIXEUR AUDIO & VOIX -->
+  <div class="drawer-backdrop" id="modal-mixer">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <strong class="serif" style="font-size:1.15rem;">Mixeur Respiro-Acoustique</strong>
+        <button class="chip-btn" id="btn-close-mixer">✕</button>
+      </div>
+      <div class="slider-item" style="margin-bottom:12px;">
+        <label><span>Volume global</span><strong id="lbl-master" class="tabular">75%</strong></label>
+        <input type="range" id="sl-master" min="0" max="1" step="0.05" value="0.75" />
+      </div>
+      <div class="slider-item" style="margin-bottom:12px;">
+        <label><span>Souffle Océanique</span><strong id="lbl-ocean" class="tabular">55%</strong></label>
+        <input type="range" id="sl-ocean" min="0" max="1" step="0.05" value="0.55" />
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span style="font-size:0.82rem; color:var(--text-secondary);">Timbre de transition</span>
+        <select id="sel-cue" class="select" style="width:165px;">
+          <option value="bowl">Bol Tibétain</option>
+          <option value="chime">Carillon Cristallin</option>
+          <option value="off">Silence</option>
+        </select>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span style="font-size:0.82rem; color:var(--text-secondary);">Binaural (casque)</span>
+        <select id="sel-bin" class="select" style="width:165px;">
+          <option value="auto">Auto (Rampe Parcours)</option>
+          <option value="alpha">Alpha 10 Hz</option>
+          <option value="theta">Thêta 5.5 Hz</option>
+          <option value="off">Désactivé</option>
+        </select>
+      </div>
+      <div class="slider-item" style="margin-bottom:12px;">
+        <label><span>Volume Binaural</span><strong id="lbl-bin" class="tabular">35%</strong></label>
+        <input type="range" id="sl-bin" min="0" max="1" step="0.05" value="0.35" />
+      </div>
+      <div class="toggle-row">
+        <span>Voix-Off douce (Français)</span>
+        <button class="switch on" id="sw-voice-mixer"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE CHECK-IN & SYNCHRONICITÉ -->
+  <div class="drawer-backdrop" id="modal-checkin">
+    <div class="modal-box" style="text-align:center;">
+      <h2 id="ci-title" class="serif" style="font-size:1.3rem;">État intérieur</h2>
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin:4px 0 10px;">1 = Agité / Tendu · 10 = Posé / Clair</p>
+      <div id="ci-val" class="tabular" style="font-size:2.6rem; font-weight:700; color:var(--accent-1);">6</div>
+      <input type="range" id="ci-slider" min="1" max="10" step="1" value="6" style="margin:8px 0 16px;" />
+      <div id="ci-post-fields" style="display:none; text-align:left; margin-bottom:14px;">
+        <label style="font-size:0.76rem; color:var(--text-secondary); display:block; margin-bottom:5px;">Émotion élevée cultivée :</label>
+        <select id="ci-emotion" class="select" style="margin-bottom:10px;"></select>
+        <label style="font-size:0.76rem; color:var(--text-secondary); display:block; margin-bottom:5px;">Intuition ou synchronicité (optionnel) :</label>
+        <textarea id="ci-note" class="textarea" placeholder="Une pensée claire, un signe, un ressenti…"></textarea>
+      </div>
+      <div style="display:flex; justify-content:center; gap:10px;">
+        <button class="btn-ghost" id="btn-ci-skip">Passer</button>
+        <button class="btn-primary" id="btn-ci-ok">Valider</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERROUILLAGE POCHE OLED (LES PAS DU DHARMA) -->
+  <div class="pocket-lock" id="pocket-lock">
+    <div>
+      <div class="serif" style="font-size:1.3rem; color:var(--accent-1);">Les Pas du Dharma</div>
+      <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Mode Poche actif · Écran protégé</div>
+    </div>
+    <div id="pocket-timer" class="tabular" style="font-size:2.4rem; font-weight:300; color:rgba(255,255,255,0.45);">12:00</div>
+    <div class="slide-track" id="slide-track">
+      <div class="slide-thumb" id="slide-thumb">→</div>
+      <span class="slide-hint">Glisser pour déverrouiller</span>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================================================================
+         1. PWA DYNAMIQUE (ICÔNE APPLE TOUCH ICON + MANIFEST)
+         ======================================================================== */
+      function initPWA() {
+        try {
+          const c = document.createElement("canvas");
+          c.width = 180; c.height = 180;
+          const x = c.getContext("2d");
+          x.fillStyle = "#05060B";
+          x.fillRect(0, 0, 180, 180);
+          const g = x.createRadialGradient(90, 90, 10, 90, 90, 74);
+          g.addColorStop(0, "#EAB308");
+          g.addColorStop(0.5, "rgba(168, 85, 247, 0.55)");
+          g.addColorStop(1, "rgba(5, 6, 11, 0)");
+          x.fillStyle = g;
+          x.beginPath(); x.arc(90, 90, 76, 0, Math.PI * 2); x.fill();
+          x.strokeStyle = "rgba(255,255,255,0.85)";
+          x.lineWidth = 3;
+          x.beginPath(); x.arc(90, 90, 38, 0, Math.PI * 2); x.stroke();
+          const url = c.toDataURL("image/png");
+          const l1 = document.createElement("link");
+          l1.rel = "apple-touch-icon"; l1.href = url;
+          document.head.appendChild(l1);
+          const man = {
+            name: "SPIRA · KARMA",
+            short_name: "SPIRA",
+            start_url: ".",
+            display: "standalone",
+            background_color: "#05060B",
+            theme_color: "#05060B",
+            icons: [{ src: url, sizes: "180x180", type: "image/png" }]
+          };
+          const l2 = document.createElement("link");
+          l2.rel = "manifest";
+          l2.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(man));
+          document.head.appendChild(l2);
+        } catch {}
+      }
+
+      /* ========================================================================
+         2. DONNÉES & STOCKAGE LOCAL
+         ======================================================================== */
+      const STORE_KEY = "spira_karma_v2";
+      const EMOTIONS = ["Gratitude", "Plénitude", "Liberté", "Émerveillement", "Sérénité", "Confiance", "Joie Calme", "Amour"];
+
+      const DEFAULT_STATE = {
+        resonance: 5.0,
+        oledRed: false,
+        checkin: true,
+        voice: true,
+        haptic: true,
+        audio: { master: 0.75, ocean: 0.55, cue: "bowl", binaural: "auto", binVol: 0.35 },
+        activePotentialId: "pot_1",
+        potentials: [
+          {
+            id: "pot_1",
+            symbol: "✦",
+            intention: "Sérénité & Clarté Créatrice",
+            anchor: "Je marche avec calme, présence et confiance dans chaque instant.",
+            emotions: ["Gratitude", "Sérénité", "Confiance"]
+          },
+          {
+            id: "pot_2",
+            symbol: "Ω",
+            intention: "Abondance & Liberté Intérieure",
+            anchor: "Mon cœur ouvert attire des opportunités alignées et lumineuses.",
+            emotions: ["Plénitude", "Liberté", "Émerveillement"]
+          }
+        ],
+        sessions: [],
+        bolts: [],
+        customSequences: []
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORE_KEY);
+          if (!raw) return structuredClone(DEFAULT_STATE);
+          const p = JSON.parse(raw);
+          return { ...structuredClone(DEFAULT_STATE), ...p, audio: { ...DEFAULT_STATE.audio, ...(p.audio || {}) } };
+        } catch {
+          return structuredClone(DEFAULT_STATE);
+        }
+      }
+      let db = loadState();
+      function saveDB() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); } catch {}
+      }
+
+      /* ========================================================================
+         3. BIBLIOTHÈQUE DES 8 SOUFFLES & 4 PARCOURS SUPERCONSCIENTS
+         ======================================================================== */
+      function getRituals() {
+        const r = db.resonance || 5.0;
+        return [
+          { id: "point_zero", name: "Point Zéro", palette: "point-zero", vis: "orbe", phases: { inhale1: r, inhale2: 0, holdFull: 0, exhale: r, holdEmpty: 0 }, desc: "L'alignement cœur-cerveau parfait à ta fréquence de résonance." },
+          { id: "alchimie_soupir", name: "L'Alchimie du Soupir", palette: "point-zero", vis: "orbe", phases: { inhale1: 2.0, inhale2: 1.0, holdFull: 0, exhale: 6.0, holdEmpty: 0 }, desc: "Double inspiration nasale + longue expiration. Dissout instantanément une tension." },
+          { id: "voie_calme", name: "La Voie du Calme", palette: "nuit", vis: "onde", phases: { inhale1: 4.0, inhale2: 0, holdFull: 0, exhale: 6.0, holdEmpty: 0 }, desc: "Frein vagal 4-0-6 pour basculer dans la sérénité parasympathique." },
+          { id: "feu_interieur", name: "Feu Intérieur", palette: "feu", vis: "orbe", phases: { inhale1: 6.0, inhale2: 0, holdFull: 0, exhale: 4.0, holdEmpty: 0 }, desc: "Éveil solaire 6-0-4 : active vitalité et clarté sans agitation." },
+          { id: "temple_carre", name: "Le Temple Carré", palette: "feu", vis: "kaleidoscope", phases: { inhale1: 4.0, inhale2: 0, holdFull: 4.0, exhale: 4.0, holdEmpty: 4.0 }, desc: "Box Breathing 4-4-4-4 : stabilité inébranlable et présence." },
+          { id: "voile_minuit", name: "Voile de Minuit", palette: "nuit", vis: "infini", phases: { inhale1: 4.0, inhale2: 0, holdFull: 7.0, exhale: 8.0, holdEmpty: 0 }, desc: "Descente nocturne 4-7-8 pour préparer au silence du sommeil." },
+          { id: "ascension", name: "Souffle d'Ascension", palette: "karma", vis: "ascension", phases: { inhale1: 6.0, inhale2: 0, holdFull: 4.0, exhale: 6.0, holdEmpty: 0 }, desc: "3 verrous montants, rétention coronale et relâchement en cascade." },
+          { id: "echo_infini", name: "L'Écho de l'Infini", palette: "karma", vis: "infini", phases: { inhale1: 4.0, inhale2: 0, holdFull: 0, exhale: 8.0, holdEmpty: 0 }, desc: "Cadence 1:2 (4-0-8) pour ouvrir la porte des ondes Thêta." }
+        ];
+      }
+
+      const INSTANT_INTENTS = [
+        { title: "Dissoudre une tension", ritualId: "alchimie_soupir", min: 3, palette: "point-zero", science: "Réouverture alvéolaire & frein vagal immédiat" },
+        { title: "Aligner Cœur & Esprit", ritualId: "point_zero", min: 5, palette: "point-zero", science: "Synchronisation du baroréflexe" },
+        { title: "Présence Absolue", ritualId: "temple_carre", min: 5, palette: "feu", science: "Équilibre CO₂ & sang-froid cognitif" },
+        { title: "Éveiller l'Élan", ritualId: "feu_interieur", min: 3, palette: "feu", science: "Activation sympathique douce" },
+        { title: "S'abandonner à la Nuit", ritualId: "voile_minuit", min: 8, palette: "nuit", autoOled: true, science: "Ralentissement cardiaque parasympathique" },
+        { title: "Ouvrir l'Espace Intérieur", ritualId: "echo_infini", min: 5, palette: "karma", science: "Glissement vers les ondes Alpha & Thêta" }
+      ];
+
+      const EIGHT_TEMPLES = [
+        { name: "1er Temple · Racine", prompt: "Portez votre attention à la base du corps… puis ressentez l'espace autour." },
+        { name: "2e Temple · Sacré", prompt: "Descendez dans le bas-ventre… et ouvrez votre conscience à l'espace." },
+        { name: "3e Temple · Plexus", prompt: "Ressentez votre centre de volonté… laissez-le se dilater dans le calme." },
+        { name: "4e Temple · Cœur", prompt: "Reposez-vous au centre de la poitrine… rayonnez gratitude et plénitude." },
+        { name: "5e Temple · Gorge", prompt: "Accueillez l'espace de votre expression… clair, libre et apaisé." },
+        { name: "6e Temple · Vision", prompt: "Entre les sourcils, relâchez toute pensée… ouvrez le champ de l'espace." },
+        { name: "7e Temple · Couronne", prompt: "Au sommet du crâne, sentez une lumière douce s'ouvrir vers le ciel." },
+        { name: "8e Temple · Champ Infini", prompt: "Au-dessus de la tête, fondez-vous dans l'espace vaste et silencieux." }
+      ];
+
+      function getJourneys() {
+        return [
+          {
+            id: "j_aube_karma",
+            name: "L'Aube du Karma",
+            subtitle: "Intention & Souveraineté",
+            palette: "karma",
+            blocks: [
+              { ritualId: "ascension", min: 2, vis: "ascension", binauralHz: 10, prompt: "Contractez doucement la base et élevez votre souffle jusqu'au sommet." },
+              { ritualId: "point_zero", min: 4, vis: "orbe", binauralHz: 10, prompt: "Portez votre attention sur le cœur. Cultivez une gratitude sincère." },
+              { ritualId: "echo_infini", min: 4, vis: "film", binauralHz: 6, prompt: "Ressentez votre nouveau potentiel comme s'il était déjà vécu." },
+              { ritualId: "point_zero", min: 2, vis: "infini", binauralHz: 12, prompt: "Ancrez cette présence dans le silence avant de revenir." }
+            ]
+          },
+          {
+            id: "j_8_temples",
+            name: "L'Éveil des 8 Temples",
+            subtitle: "Bénédiction des 8 Centres Énergétiques",
+            palette: "karma",
+            blocks: [
+              { ritualId: "voie_calme", min: 2, vis: "onde", binauralHz: 10, prompt: "Relâchez les épaules et entrez dans le rythme lent du souffle." },
+              { ritualId: "point_zero", min: 12, vis: "temples", isTemples: true, binauralHz: 7.5, prompt: "Nous traversons les 8 centres énergétiques, du centre vers l'espace." },
+              { ritualId: "echo_infini", min: 4, vis: "infini", binauralHz: 5.5, prompt: "Relâchez tout point focal. Devenez l'océan d'espace ouvert." }
+            ]
+          },
+          {
+            id: "j_miroir",
+            name: "Le Miroir des Possibles",
+            subtitle: "Kaléidoscope & Film Mental",
+            palette: "karma",
+            blocks: [
+              { ritualId: "point_zero", min: 3, vis: "kaleidoscope", binauralHz: 9, prompt: "Observez le kaléidoscope sans analyser. Laissez le regard s'adoucir." },
+              { ritualId: "echo_infini", min: 3, vis: "infini", binauralHz: 6.5, prompt: "Fermez les yeux. Glissez profondément dans la détente." },
+              { ritualId: "point_zero", min: 6, vis: "film", binauralHz: 5.5, prompt: "Laissez votre intention et vos émotions élevées imprégner votre esprit." },
+              { ritualId: "point_zero", min: 3, vis: "orbe", binauralHz: 11, prompt: "Revenez doucement, lucide, léger et aligné." }
+            ]
+          },
+          {
+            id: "j_dharma",
+            name: "Les Pas du Dharma",
+            subtitle: "Marche Superconsciente · Mode Poche",
+            palette: "point-zero",
+            isWalking: true,
+            blocks: [
+              { ritualId: "point_zero", min: 4, vis: "orbe", binauralHz: 10, prompt: "Debout, yeux fermés. Installez la cohérence du cœur et la gratitude." },
+              { ritualId: "voie_calme", min: 12, vis: "infini", isWalkPhase: true, binauralHz: 8, prompt: "Ouvrez les yeux et marchez lentement. Incarnez ce calme à chaque pas." },
+              { ritualId: "point_zero", min: 4, vis: "orbe", binauralHz: 11, prompt: "Arrêtez-vous. Sentez cette nouvelle posture ancrée en vous." }
+            ]
+          }
+        ];
+      }
+
+      /* ========================================================================
+         4. MOTEUR AUDIO PROCÉDURAL (WEB AUDIO API + WEB SPEECH API)
+         ======================================================================== */
+      const PENTATONIC_8 = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25];
+
+      class AudioEngine {
+        constructor() {
+          this.ctx = null;
+          this.master = null;
+          this.oceanSrc = null;
+          this.oceanFilter = null;
+          this.oceanGain = null;
+          this.binL = null;
+          this.binR = null;
+          this.binGain = null;
+          this.running = false;
+          this.currentBinHz = 0;
+        }
+
+        unlock() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            this.ctx = new AC();
+            this.master = this.ctx.createGain();
+            this.master.gain.value = db.audio.master;
+            this.master.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === "suspended") this.ctx.resume();
+        }
+
+        start(targetBinHz = 0) {
+          this.unlock();
+          if (!this.ctx || this.running) return;
+          this.running = true;
+
+          // Bruit rose/brun filtré (Souffle Océanique)
+          const len = this.ctx.sampleRate * 4;
+          const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          let last = 0;
+          for (let i = 0; i < len; i++) {
+            const w = Math.random() * 2 - 1;
+            ch[i] = (last + 0.024 * w) / 1.024;
+            last = ch[i];
+            ch[i] *= 2.8;
+          }
+          this.oceanSrc = this.ctx.createBufferSource();
+          this.oceanSrc.buffer = buf;
+          this.oceanSrc.loop = true;
+
+          this.oceanFilter = this.ctx.createBiquadFilter();
+          this.oceanFilter.type = "lowpass";
+          this.oceanFilter.frequency.value = 220;
+
+          this.oceanGain = this.ctx.createGain();
+          this.oceanGain.gain.value = 0.001;
+
+          this.oceanSrc.connect(this.oceanFilter);
+          this.oceanFilter.connect(this.oceanGain);
+          this.oceanGain.connect(this.master);
+          this.oceanSrc.start();
+
+          this.setBinaural(targetBinHz);
+          this.applyMixer();
+        }
+
+        setBinaural(autoHz) {
+          if (!this.ctx || !this.running) return;
+          const mode = db.audio.binaural;
+          let hz = 0;
+          if (mode === "alpha") hz = 10;
+          else if (mode === "theta") hz = 5.5;
+          else if (mode === "auto") hz = autoHz || 0;
+
+          if (hz <= 0) {
+            this.stopBinaural();
+            return;
+          }
+          const base = hz < 7 ? 156 : 196;
+          if (!this.binL) {
+            const merger = this.ctx.createChannelMerger(2);
+            this.binGain = this.ctx.createGain();
+            this.binGain.gain.value = db.audio.binVol * 0.14;
+            this.binL = this.ctx.createOscillator();
+            this.binR = this.ctx.createOscillator();
+            this.binL.type = "sine";
+            this.binR.type = "sine";
+            this.binL.frequency.value = base;
+            this.binR.frequency.value = base + hz;
+            this.binL.connect(merger, 0, 0);
+            this.binR.connect(merger, 0, 1);
+            merger.connect(this.binGain);
+            this.binGain.connect(this.master);
+            this.binL.start();
+            this.binR.start();
+          } else {
+            const now = this.ctx.currentTime;
+            this.binL.frequency.setTargetAtTime(base, now, 1.5);
+            this.binR.frequency.setTargetAtTime(base + hz, now, 1.5);
+          }
+          this.currentBinHz = hz;
+          document.getElementById("hud-binaural-badge").textContent = hz ? `${hz.toFixed(1)} Hz` : "";
+        }
+
+        stopBinaural() {
+          try {
+            if (this.binL) { this.binL.stop(); this.binL.disconnect(); }
+            if (this.binR) { this.binR.stop(); this.binR.disconnect(); }
+            if (this.binGain) this.binGain.disconnect();
+          } catch {}
+          this.binL = this.binR = this.binGain = null;
+          this.currentBinHz = 0;
+          document.getElementById("hud-binaural-badge").textContent = "";
+        }
+
+        modulateBreath(lvl) {
+          if (!this.ctx || !this.running || !this.oceanFilter) return;
+          const now = this.ctx.currentTime;
+          this.oceanFilter.frequency.setTargetAtTime(170 + lvl * 950, now, 0.08);
+          this.oceanGain.gain.setTargetAtTime((0.03 + lvl * 0.22) * db.audio.ocean, now, 0.08);
+        }
+
+        playCue(phaseKey, customFreq = null) {
+          if (!this.ctx || !this.running || db.audio.cue === "off") return;
+          const now = this.ctx.currentTime;
+          const map = { inhale1: 261.63, inhale2: 329.63, holdFull: 392.0, exhale: 220.0, holdEmpty: 196.0 };
+          const f = customFreq || map[phaseKey] || 261.63;
+
+          if (db.audio.cue === "bowl") {
+            [1, 2.76, 5.4].forEach((m, i) => {
+              const o = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              o.type = "sine";
+              o.frequency.value = f * m;
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.13 / (i + 1), now + 0.05);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + 2.4 - i * 0.4);
+              o.connect(g); g.connect(this.master);
+              o.start(now); o.stop(now + 2.5);
+            });
+          } else {
+            const o = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            o.type = "triangle";
+            o.frequency.value = f * 2;
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.10, now + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+            o.connect(g); g.connect(this.master);
+            o.start(now); o.stop(now + 1.25);
+          }
+        }
+
+        applyMixer() {
+          if (!this.ctx || !this.master) return;
+          const now = this.ctx.currentTime;
+          this.master.gain.setTargetAtTime(db.audio.master, now, 0.05);
+          if (this.binGain) this.binGain.gain.setTargetAtTime(db.audio.binVol * 0.14, now, 0.05);
+        }
+
+        stop() {
+          this.running = false;
+          try {
+            if (this.oceanSrc) { this.oceanSrc.stop(); this.oceanSrc.disconnect(); }
+          } catch {}
+          this.oceanSrc = null;
+          this.stopBinaural();
+        }
+      }
+
+      const audio = new AudioEngine();
+
+      function speakSoftly(text) {
+        const sub = document.getElementById("hud-subtitle");
+        sub.textContent = text || "";
+        sub.classList.toggle("visible", !!text);
+        if (!text || !db.voice || !("speechSynthesis" in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = "fr-FR";
+          u.rate = 0.85;
+          u.pitch = 0.96;
+          u.volume = Math.min(1, db.audio.master * 0.9);
+          const voices = window.speechSynthesis.getVoices();
+          const fr = voices.find((v) => v.lang.startsWith("fr") && /Amelie|Thomas|Audrey|Aurelie|Google/i.test(v.name))
+                  || voices.find((v) => v.lang.startsWith("fr"));
+          if (fr) u.voice = fr;
+          window.speechSynthesis.speak(u);
+        } catch {}
+      }
+
+      /* ========================================================================
+         5. MOTEUR DE SÉANCE & CANVAS 60 FPS (7 MODES VISUELS)
+         ======================================================================== */
+      const VIS_MODES = ["orbe", "kaleidoscope", "ascension", "temples", "infini", "onde", "film"];
+      const VIS_LABELS = {
+        orbe: "Orbe", kaleidoscope: "Kaléido", ascension: "Ascension",
+        temples: "8 Temples", infini: "Infini", onde: "Onde", film: "Film Mental"
+      };
+      const PHASE_TXT = {
+        inhale1: "Inspirez", inhale2: "Complétez", holdFull: "Retenez",
+        exhale: "Expirez", holdEmpty: "Pause"
+      };
+
+      const eng = {
+        active: false,
+        paused: false,
+        vis: "orbe",
+        eyesClosed: false,
+        zen: false,
+        dimTimer: null,
+        wakeLock: null,
+
+        sessionName: "Point Zéro",
+        blocks: [],
+        blockIdx: 0,
+        blockElapsed: 0,
+        totalDur: 300,
+        totalElapsed: 0,
+        finishing: false,
+
+        paceOffset: 0,
+        phases: [],
+        phaseIdx: 0,
+        phaseElapsed: 0,
+        lastNow: 0,
+        lvl: 0.3,
+        templeIdx: 0,
+        lastWalkChime: 0,
+
+        wave: [],
+        stars: Array.from({ length: 70 }, () => ({
+          x: Math.random(), y: Math.random(),
+          a: Math.random() * Math.PI * 2,
+          r: 0.25 + Math.random() * 0.85,
+          s: 0.8 + Math.random() * 2.1,
+          sp: (Math.random() - 0.5) * 0.006
+        })),
+        preScore: null
+      };
+
+      const canvas = document.getElementById("main-canvas");
+      const ctx = canvas.getContext("2d");
+
+      function resizeCanvas() {
+        const stage = document.getElementById("cinema-stage");
+        const rect = stage.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener("resize", resizeCanvas);
+      window.addEventListener("orientationchange", () => setTimeout(resizeCanvas, 120));
+
+      function buildPhases(proto, offset) {
+        const keys = ["inhale1", "inhale2", "holdFull", "exhale", "holdEmpty"];
+        const arr = [];
+        keys.forEach((k) => {
+          let d = proto.phases[k] || 0;
+          if (d > 0) {
+            if (k === "inhale1" || k === "exhale") d = Math.max(1, Math.min(14, d + offset));
+            arr.push({ key: k, dur: d });
+          }
+        });
+        return arr;
+      }
+
+      async function lockScreen() {
+        try { if ("wakeLock" in navigator) eng.wakeLock = await navigator.wakeLock.request("screen"); } catch {}
+      }
+      function unlockScreen() {
+        try { if (eng.wakeLock) { eng.wakeLock.release(); eng.wakeLock = null; } } catch {}
+      }
+      function haptic(ms) {
+        if (db.haptic && navigator.vibrate) { try { navigator.vibrate(ms); } catch {} }
+      }
+
+      function prepareSession(cfg) {
+        audio.unlock();
+        if (cfg.autoOled && !db.oledRed) toggleOled(true);
+        if (db.checkin) {
+          openCheckin("pre", (score) => {
+            eng.preScore = score;
+            startSession(cfg);
+          });
+        } else {
+          eng.preScore = null;
+          startSession(cfg);
+        }
+      }
+
+      function startSession(cfg) {
+        eng.active = true;
+        eng.paused = false;
+        eng.sessionName = cfg.name;
+        eng.blocks = cfg.blocks;
+        eng.blockIdx = 0;
+        eng.blockElapsed = 0;
+        eng.totalDur = cfg.blocks.reduce((a, b) => a + b.durSec, 0);
+        eng.totalElapsed = 0;
+        eng.finishing = false;
+        eng.paceOffset = 0;
+        eng.wave = [];
+        eng.templeIdx = -1;
+        eng.lastWalkChime = 0;
+
+        document.getElementById("cinema-stage").classList.add("session-open");
+        document.getElementById("btn-play-pause").textContent = "Pause";
+        document.getElementById("btn-next-step").style.display = cfg.blocks.length > 1 ? "inline-flex" : "none";
+        document.getElementById("btn-pocket-lock").style.display = cfg.isWalking ? "inline-flex" : "none";
+
+        applyBlock(0);
+        resizeCanvas();
+        audio.start(cfg.blocks[0].binauralHz || 0);
+        audio.playCue(eng.phases[0].key);
+        lockScreen();
+        resetDim();
+      }
+
+      function applyBlock(idx) {
+        eng.blockIdx = idx;
+        eng.blockElapsed = 0;
+        const blk = eng.blocks[idx];
+        document.body.setAttribute("data-palette", blk.palette || blk.proto.palette || "point-zero");
+        eng.vis = blk.vis || blk.proto.vis || "orbe";
+        document.getElementById("btn-vis-cycle").textContent = VIS_LABELS[eng.vis];
+        eng.phases = buildPhases(blk.proto, eng.paceOffset);
+        eng.phaseIdx = 0;
+        eng.phaseElapsed = 0;
+        eng.templeIdx = -1;
+        if (audio.running) audio.setBinaural(blk.binauralHz || 0);
+        updateStageHeader();
+        speakSoftly(blk.prompt || "");
+      }
+
+      function updateStageHeader() {
+        const blk = eng.blocks[eng.blockIdx];
+        if (!blk) return;
+        document.getElementById("stage-title").textContent = eng.sessionName;
+        document.getElementById("stage-sub").textContent = eng.blocks.length > 1
+          ? `Étape ${eng.blockIdx + 1}/${eng.blocks.length} · ${blk.proto.name}`
+          : blk.proto.name;
+        document.getElementById("hud-rhythm").textContent = eng.phases.map((p) => p.dur.toFixed(1)).join(" / ") + " s";
+      }
+
+      function finishSession() {
+        eng.active = false;
+        audio.stop();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        unlockScreen();
+        clearTimeout(eng.dimTimer);
+        document.getElementById("cinema-stage").classList.remove("session-open", "dimmed", "zen-hidden", "fullscreen-zen");
+        document.getElementById("pocket-lock").classList.remove("open");
+
+        const mins = Math.max(1, Math.round(eng.totalDur / 60));
+        if (db.checkin) {
+          openCheckin("post", (score, emotion, note) => {
+            saveSessionRecord(mins, eng.preScore, score, emotion, note);
+          });
+        } else {
+          saveSessionRecord(mins, null, null, "", "");
+        }
+      }
+
+      function abortSession() {
+        eng.active = false;
+        audio.stop();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        unlockScreen();
+        document.getElementById("cinema-stage").classList.remove("session-open", "dimmed", "zen-hidden", "fullscreen-zen");
+        document.getElementById("pocket-lock").classList.remove("open");
+        document.getElementById("btn-play-pause").textContent = "Lancer";
+        document.getElementById("stage-sub").textContent = "Prêt · Ambiance organique";
+        document.getElementById("hud-subtitle").classList.remove("visible");
+      }
+
+      function saveSessionRecord(mins, pre, post, emotion, note) {
+        const delta = (pre != null && post != null) ? (post - pre) : null;
+        db.sessions.unshift({
+          dateISO: new Date().toISOString(),
+          name: eng.sessionName,
+          minutes: mins,
+          pre, post, delta,
+          emotion: emotion || "",
+          note: (note || "").trim()
+        });
+        saveDB();
+        renderJournal();
+        showToast(delta != null ? `Séance enregistrée · Calme ${delta >= 0 ? "+" : ""}${delta}` : `Séance terminée (${mins} min)`);
+      }
+
+      function mainLoop(now) {
+        const dt = eng.lastNow ? Math.min(0.1, (now - eng.lastNow) / 1000) : 0.016;
+        eng.lastNow = now;
+
+        if (eng.active && !eng.paused) {
+          eng.totalElapsed += dt;
+          eng.blockElapsed += dt;
+          eng.phaseElapsed += dt;
+
+          const blk = eng.blocks[eng.blockIdx];
+
+          // Gestion des 8 Temples (note pentatonique + invite dédiée)
+          if (blk.isTemples) {
+            const tIdx = Math.min(7, Math.floor((eng.blockElapsed / blk.durSec) * 8));
+            if (tIdx !== eng.templeIdx) {
+              eng.templeIdx = tIdx;
+              const tmpl = EIGHT_TEMPLES[tIdx];
+              audio.playCue("inhale1", PENTATONIC_8[tIdx]);
+              speakSoftly(`${tmpl.name}. ${tmpl.prompt}`);
+              document.getElementById("stage-sub").textContent = tmpl.name;
+            }
+          }
+
+          // Carillons d'ancrage toutes les 2 min pendant la Marche Superconsciente
+          if (blk.isWalkPhase && eng.blockElapsed - eng.lastWalkChime >= 120) {
+            eng.lastWalkChime = eng.blockElapsed;
+            audio.playCue("holdFull", 523.25);
+            haptic([20, 40, 20]);
+          }
+
+          // Progression des phases
+          const cur = eng.phases[eng.phaseIdx];
+          if (eng.phaseElapsed >= cur.dur) {
+            eng.phaseElapsed -= cur.dur;
+            if (eng.finishing && cur.key === "exhale") {
+              finishSession();
+              requestAnimationFrame(mainLoop);
+              return;
+            }
+            eng.phaseIdx++;
+            if (eng.phaseIdx >= eng.phases.length) {
+              eng.phaseIdx = 0;
+              if (eng.blockElapsed >= blk.durSec) {
+                if (eng.blockIdx + 1 < eng.blocks.length) {
+                  applyBlock(eng.blockIdx + 1);
+                } else {
+                  finishSession();
+                  requestAnimationFrame(mainLoop);
+                  return;
+                }
+              }
+            }
+            if (eng.totalElapsed >= eng.totalDur) eng.finishing = true;
+            const nextP = eng.phases[eng.phaseIdx];
+            if (!blk.isTemples) audio.playCue(nextP.key);
+            haptic(nextP.key === "inhale1" ? 20 : 10);
+          }
+
+          // Calcul du niveau de souffle (0..1)
+          const ph = eng.phases[eng.phaseIdx];
+          const t = Math.max(0, Math.min(1, eng.phaseElapsed / ph.dur));
+          const ease = 0.5 - 0.5 * Math.cos(Math.PI * t);
+          const hasI2 = eng.phases.some((p) => p.key === "inhale2");
+
+          if (ph.key === "inhale1") eng.lvl = hasI2 ? ease * 0.72 : ease;
+          else if (ph.key === "inhale2") eng.lvl = 0.72 + ease * 0.28;
+          else if (ph.key === "holdFull") eng.lvl = 1;
+          else if (ph.key === "exhale") eng.lvl = 1 - ease;
+          else eng.lvl = 0;
+
+          audio.modulateBreath(eng.lvl);
+
+          document.getElementById("hud-phase").textContent = PHASE_TXT[ph.key];
+          document.getElementById("hud-countdown").textContent = Math.max(0, ph.dur - eng.phaseElapsed).toFixed(1) + " s";
+          const rem = Math.max(0, eng.totalDur - eng.totalElapsed);
+          const mm = String(Math.floor(rem / 60)).padStart(2, "0");
+          const ss = String(Math.floor(rem % 60)).padStart(2, "0");
+          const remStr = eng.finishing ? "Fin douce…" : `${mm}:${ss}`;
+          document.getElementById("hud-remaining").textContent = remStr;
+          document.getElementById("pocket-timer").textContent = remStr;
+
+          eng.wave.push(eng.lvl);
+          if (eng.wave.length > 220) eng.wave.shift();
+        } else if (!eng.active) {
+          // Mode Ambiant doux (Effet Whaou dès l'ouverture en paysage/desktop)
+          eng.lvl = 0.5 + 0.42 * Math.sin(now * 0.00062);
+          document.getElementById("hud-phase").textContent = "SPIRA · KARMA";
+          document.getElementById("hud-countdown").textContent = "Souffle & Présence";
+        }
+
+        drawCanvas(now);
+        requestAnimationFrame(mainLoop);
+      }
+
+      /* ========================================================================
+         6. RENDU DES 7 MODES VISUELS CANVAS 60 FPS
+         ======================================================================== */
+      function getColors() {
+        const s = getComputedStyle(document.body);
+        return {
+          c1: s.getPropertyValue("--accent-1").trim() || "#2DD4BF",
+          c2: s.getPropertyValue("--accent-2").trim() || "#10B981",
+          c3: s.getPropertyValue("--accent-3").trim() || "#38BDF8"
+        };
+      }
+
+      function drawCanvas(now) {
+        const w = canvas.clientWidth;
+        const h = canvas.clientHeight;
+        if (!w || !h) return;
+        const cx = w / 2, cy = h / 2;
+        const minD = Math.min(w, h);
+        const lvl = eng.lvl;
+        const { c1, c2, c3 } = getColors();
+
+        ctx.clearRect(0, 0, w, h);
+
+        if (eng.vis === "orbe") {
+          const r = minD * (0.15 + 0.17 * lvl);
+          const g1 = ctx.createRadialGradient(cx, cy, r * 0.1, cx, cy, r * 1.8);
+          g1.addColorStop(0, c1 + "55");
+          g1.addColorStop(0.55, c2 + "22");
+          g1.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = g1;
+          ctx.beginPath(); ctx.arc(cx, cy, r * 1.8, 0, Math.PI * 2); ctx.fill();
+
+          eng.stars.forEach((st) => {
+            st.a += st.sp;
+            const pr = r * (0.65 + st.r * (1.3 - lvl * 0.4));
+            ctx.fillStyle = c3;
+            ctx.globalAlpha = 0.22 + lvl * 0.45;
+            ctx.beginPath();
+            ctx.arc(cx + Math.cos(st.a) * pr, cy + Math.sin(st.a) * pr, st.s, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+
+          const g2 = ctx.createRadialGradient(cx - r * 0.25, cy - r * 0.25, r * 0.08, cx, cy, r);
+          g2.addColorStop(0, c3 + "cc");
+          g2.addColorStop(0.65, c1 + "66");
+          g2.addColorStop(1, c2 + "18");
+          ctx.fillStyle = g2;
+          ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+
+          ctx.strokeStyle = c1;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(cx, cy, r + 10, 0, Math.PI * 2); ctx.stroke();
+
+        } else if (eng.vis === "kaleidoscope") {
+          // Kaléidoscope Sacré à 12 axes
+          const axes = 12;
+          const rot = now * 0.00018;
+          const rad = minD * (0.20 + 0.18 * lvl);
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rot);
+          for (let i = 0; i < axes; i++) {
+            ctx.rotate((Math.PI * 2) / axes);
+            ctx.strokeStyle = i % 2 === 0 ? c1 + "aa" : c2 + "aa";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.ellipse(rad * 0.45, 0, rad * 0.48, rad * (0.14 + 0.08 * lvl), 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = c3 + "33";
+            ctx.beginPath();
+            ctx.arc(rad * 0.72, 0, 4 + lvl * 6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+
+        } else if (eng.vis === "ascension") {
+          // Ascension Axiale : colonne sacrée + 3 verrous + flux montant + aura coronale
+          const topY = cy - minD * 0.34;
+          const botY = cy + minD * 0.34;
+          const span = botY - topY;
+
+          ctx.strokeStyle = "rgba(255,255,255,0.12)";
+          ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(cx, botY); ctx.lineTo(cx, topY); ctx.stroke();
+
+          // 3 anneaux de contraction à la base
+          for (let i = 0; i < 3; i++) {
+            const y = botY - i * (span * 0.14);
+            const lit = lvl > i * 0.25;
+            ctx.strokeStyle = lit ? c1 : "rgba(255,255,255,0.15)";
+            ctx.lineWidth = lit ? 3 : 1.5;
+            ctx.beginPath();
+            ctx.ellipse(cx, y, 28 + (lit ? 8 : 0), 9, 0, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          // Flux lumineux montant
+          const curY = botY - lvl * span;
+          const gFlow = ctx.createLinearGradient(cx, botY, cx, curY);
+          gFlow.addColorStop(0, c2 + "22");
+          gFlow.addColorStop(1, c1);
+          ctx.strokeStyle = gFlow;
+          ctx.lineWidth = 6;
+          ctx.lineCap = "round";
+          ctx.beginPath(); ctx.moveTo(cx, botY); ctx.lineTo(cx, curY); ctx.stroke();
+
+          // Aura coronale
+          const crownR = 14 + lvl * 42;
+          const gC = ctx.createRadialGradient(cx, curY, 2, cx, curY, crownR);
+          gC.addColorStop(0, "#ffffff");
+          gC.addColorStop(0.4, c1 + "bb");
+          gC.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = gC;
+          ctx.beginPath(); ctx.arc(cx, curY, crownR, 0, Math.PI * 2); ctx.fill();
+
+        } else if (eng.vis === "temples") {
+          // Les 8 Temples : point focal convergent -> onde divergente
+          const topY = cy - minD * 0.36;
+          const botY = cy + minD * 0.36;
+          const activeT = Math.max(0, eng.templeIdx);
+
+          ctx.strokeStyle = "rgba(255,255,255,0.08)";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(cx, botY); ctx.lineTo(cx, topY); ctx.stroke();
+
+          for (let i = 0; i < 8; i++) {
+            const y = botY - (i / 7) * (botY - topY);
+            const isAct = i === activeT;
+            ctx.fillStyle = isAct ? c1 : (i < activeT ? c2 + "88" : "rgba(255,255,255,0.18)");
+            ctx.beginPath();
+            ctx.arc(cx, y, isAct ? 9 + lvl * 5 : 4.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (isAct) {
+              // Ondes divergentes jusqu'aux bords
+              for (let k = 0; k < 3; k++) {
+                const rad = ((now * 0.06 + k * 70) % (minD * 0.48)) + 16;
+                const alpha = Math.max(0, 1 - rad / (minD * 0.48));
+                ctx.strokeStyle = c1;
+                ctx.globalAlpha = alpha * 0.55;
+                ctx.lineWidth = 1.5;
+                ctx.beginPath(); ctx.arc(cx, y, rad, 0, Math.PI * 2); ctx.stroke();
+              }
+              ctx.globalAlpha = 1;
+            }
+          }
+
+        } else if (eng.vis === "infini") {
+          // Espace Infini (Open Focus : particules périphériques)
+          eng.stars.forEach((st) => {
+            const dist = minD * (0.22 + st.r * (0.34 + 0.14 * lvl));
+            st.a += st.sp * 0.5;
+            const x = cx + Math.cos(st.a) * dist;
+            const y = cy + Math.sin(st.a) * dist;
+            ctx.fillStyle = c3;
+            ctx.globalAlpha = 0.25 + 0.45 * Math.abs(Math.sin(now * 0.001 + st.a));
+            ctx.beginPath(); ctx.arc(x, y, st.s * 1.1, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+          const halo = ctx.createRadialGradient(cx, cy, minD * 0.05, cx, cy, minD * 0.45);
+          halo.addColorStop(0, "rgba(0,0,0,0)");
+          halo.addColorStop(0.7, c2 + "18");
+          halo.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(cx, cy, minD * 0.45, 0, Math.PI * 2); ctx.fill();
+
+        } else if (eng.vis === "onde") {
+          const spanW = Math.min(w * 0.84, 560);
+          const startX = cx - spanW / 2;
+          const amp = minD * 0.26;
+          const baseY = cy + amp * 0.45;
+          ctx.strokeStyle = c1;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          const pts = eng.wave.length > 2 ? eng.wave : Array.from({ length: 80 }, (_, i) => 0.5 + 0.4 * Math.sin(i * 0.12 + now * 0.002));
+          pts.forEach((v, i) => {
+            const x = startX + (i / (pts.length - 1)) * spanW;
+            const y = baseY - v * amp;
+            if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          });
+          ctx.stroke();
+
+        } else if (eng.vis === "film") {
+          // Film Mental (Mind Movie) : Carte de Potentiel active en fondus cinématographiques
+          const pot = db.potentials.find((p) => p.id === db.activePotentialId) || db.potentials[0];
+          eng.stars.forEach((st) => {
+            st.a += st.sp * 0.35;
+            ctx.fillStyle = c3;
+            ctx.globalAlpha = 0.28;
+            ctx.beginPath();
+            ctx.arc(st.x * w, st.y * h, st.s, 0, Math.PI * 2);
+            ctx.fill();
+          });
+          ctx.globalAlpha = 1;
+
+          if (pot) {
+            const slide = Math.floor(now / 6500) % 3;
+            const fade = Math.sin(((now % 6500) / 6500) * Math.PI);
+            ctx.save();
+            ctx.globalAlpha = Math.max(0.1, fade);
+            ctx.textAlign = "center";
+            ctx.fillStyle = c1;
+            if (slide === 0) {
+              ctx.font = `500 ${Math.round(minD * 0.14)}px Georgia, serif`;
+              ctx.fillText(pot.symbol, cx, cy - 26);
+              ctx.fillStyle = "#F5F6FA";
+              ctx.font = `500 ${Math.round(minD * 0.055)}px Georgia, serif`;
+              ctx.fillText(pot.intention, cx, cy + 32);
+            } else if (slide === 1) {
+              ctx.fillStyle = "#F5F6FA";
+              ctx.font = `italic ${Math.round(minD * 0.044)}px Georgia, serif`;
+              ctx.fillText(pot.anchor, cx, cy, w * 0.82);
+            } else {
+              ctx.fillStyle = c3;
+              ctx.font = `600 ${Math.round(minD * 0.05)}px -apple-system, sans-serif`;
+              ctx.fillText(pot.emotions.join("  ·  "), cx, cy);
+            }
+            ctx.restore();
+          }
+        }
+      }
+
+      /* ========================================================================
+         7. RENDU DES 5 ONGLETS (SOUFFLE, PARCOURS, POTENTIEL, LABO, JOURNAL)
+         ======================================================================== */
+      let globalMin = 5;
+
+      function renderSouffle() {
+        const rituals = getRituals();
+        document.getElementById("resonance-badge").textContent = `Point Zéro : ${db.resonance.toFixed(1)}s`;
+
+        const ig = document.getElementById("intent-grid");
+        ig.innerHTML = "";
+        INSTANT_INTENTS.forEach((it) => {
+          const r = rituals.find((x) => x.id === it.ritualId);
+          const el = document.createElement("button");
+          el.className = "ritual-card";
+          el.innerHTML = `
+            <div class="ritual-top"><span class="ritual-name">${it.title}</span><span class="ritual-tag tabular">${it.min}m</span></div>
+            <div class="ritual-sub">${r.name}</div>
+            <div class="ritual-science">${it.science}</div>
+          `;
+          el.addEventListener("click", () => {
+            prepareSession({
+              name: `${it.title} · ${r.name}`,
+              autoOled: !!it.autoOled,
+              blocks: [{ proto: r, durSec: it.min * 60, palette: it.palette, vis: r.vis }]
+            });
+          });
+          ig.appendChild(el);
+        });
+
+        const rg = document.getElementById("ritual-grid");
+        rg.innerHTML = "";
+        rituals.forEach((r) => {
+          const rStr = [r.phases.inhale1, r.phases.inhale2, r.phases.holdFull, r.phases.exhale, r.phases.holdEmpty]
+            .filter((v) => v > 0).map((v) => v.toFixed(1)).join("·") + "s";
+          const el = document.createElement("button");
+          el.className = "ritual-card";
+          el.innerHTML = `
+            <div class="ritual-top"><span class="ritual-name serif">${r.name}</span><span class="ritual-tag tabular">${rStr}</span></div>
+            <div class="ritual-science">${r.desc}</div>
+          `;
+          el.addEventListener("click", () => {
+            prepareSession({
+              name: r.name,
+              blocks: [{ proto: r, durSec: globalMin * 60, palette: r.palette, vis: r.vis }]
+            });
+          });
+          rg.appendChild(el);
+        });
+      }
+
+      function renderParcours() {
+        const rituals = getRituals();
+        const wrap = document.getElementById("journeys-container");
+        wrap.innerHTML = "";
+        getJourneys().forEach((j) => {
+          const totalMin = j.blocks.reduce((a, b) => a + b.min, 0);
+          const card = document.createElement("div");
+          card.className = "journey-card";
+          card.innerHTML = `
+            <div class="ritual-top">
+              <div>
+                <div class="journey-title">${j.name}</div>
+                <div style="font-size:0.78rem; color:var(--text-secondary);">${j.subtitle}</div>
+              </div>
+              <span class="ritual-tag tabular">${totalMin} min</span>
+            </div>
+            <div class="journey-steps">
+              ${j.blocks.map((b) => {
+                const p = rituals.find((x) => x.id === b.ritualId);
+                return `<span class="step-chip">${b.min}m · ${b.isTemples ? "8 Temples" : (b.vis === "film" ? "Film Mental" : p.name)}</span>`;
+              }).join("")}
+            </div>
+            <div class="journey-actions">
+              <button class="btn-primary btn-full">Lancer (${totalMin} min)</button>
+              <button class="btn-ghost btn-exp">Express (${totalMin / 2} min)</button>
+            </div>
+          `;
+          const run = (factor) => {
+            const blocks = j.blocks.map((b) => ({
+              proto: rituals.find((x) => x.id === b.ritualId) || rituals[0],
+              durSec: Math.round(b.min * 60 * factor),
+              vis: b.vis,
+              palette: j.palette,
+              binauralHz: b.binauralHz,
+              prompt: b.prompt,
+              isTemples: !!b.isTemples,
+              isWalkPhase: !!b.isWalkPhase
+            }));
+            prepareSession({ name: j.name, isWalking: !!j.isWalking, blocks });
+          };
+          card.querySelector(".btn-full").addEventListener("click", () => run(1));
+          card.querySelector(".btn-exp").addEventListener("click", () => run(0.5));
+          wrap.appendChild(card);
+        });
+      }
+
+      // Onglet Potentiel (Graine de Karma)
+      let pickedEmotions = ["Gratitude", "Sérénité", "Confiance"];
+      function renderPotentials() {
+        const list = document.getElementById("potentials-list");
+        list.innerHTML = "";
+        db.potentials.forEach((p) => {
+          const isAct = p.id === db.activePotentialId;
+          const el = document.createElement("div");
+          el.className = "potential-card" + (isAct ? " selected" : "");
+          el.innerHTML = `
+            <div style="display:flex; gap:12px; align-items:flex-start;">
+              <div class="symbol-badge">${p.symbol}</div>
+              <div style="flex:1;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <strong>${p.intention}</strong>
+                  ${isAct ? `<span class="ritual-tag">Active</span>` : ""}
+                </div>
+                <div class="serif" style="font-style:italic; font-size:0.84rem; color:var(--text-secondary); margin:4px 0 8px;">« ${p.anchor} »</div>
+                <div class="journey-steps">${p.emotions.map((e) => `<span class="step-chip">${e}</span>`).join("")}</div>
+              </div>
+            </div>
+          `;
+          el.addEventListener("click", () => {
+            db.activePotentialId = p.id;
+            saveDB();
+            renderPotentials();
+            showToast("Carte de Potentiel activée");
+          });
+          list.appendChild(el);
+        });
+
+        const picker = document.getElementById("emotion-picker");
+        picker.innerHTML = "";
+        EMOTIONS.forEach((em) => {
+          const b = document.createElement("button");
+          b.className = "pill" + (pickedEmotions.includes(em) ? " active" : "");
+          b.textContent = em;
+          b.addEventListener("click", () => {
+            if (pickedEmotions.includes(em)) pickedEmotions = pickedEmotions.filter((x) => x !== em);
+            else if (pickedEmotions.length < 3) pickedEmotions.push(em);
+            renderPotentials();
+          });
+          picker.appendChild(b);
+        });
+      }
+
+      document.getElementById("btn-save-potential").addEventListener("click", () => {
+        const sym = document.getElementById("pot-symbol").value.trim() || "✦";
+        const intent = document.getElementById("pot-intention").value.trim();
+        const anchor = document.getElementById("pot-anchor").value.trim() || "Je rayonne calme, clarté et présence.";
+        if (!intent) { showToast("Indique une intention claire."); return; }
+        const id = "pot_" + Date.now();
+        db.potentials.unshift({ id, symbol: sym, intention: intent, anchor, emotions: pickedEmotions.length ? [...pickedEmotions] : ["Gratitude"] });
+        db.activePotentialId = id;
+        saveDB();
+        document.getElementById("pot-intention").value = "";
+        document.getElementById("pot-anchor").value = "";
+        renderPotentials();
+        showToast("Graine de Karma créée et activée");
+      });
+
+      // Onglet Labo (BOLT, Calibration, Séquences)
+      let boltOn = false, boltStart = 0, boltRaf = null;
+      function boltTick() {
+        if (!boltOn) return;
+        document.getElementById("bolt-display").textContent = ((performance.now() - boltStart) / 1000).toFixed(1) + " s";
+        boltRaf = requestAnimationFrame(boltTick);
+      }
+      document.getElementById("btn-bolt-toggle").addEventListener("click", () => {
+        const btn = document.getElementById("btn-bolt-toggle");
+        if (!boltOn) {
+          boltOn = true; boltStart = performance.now();
+          btn.textContent = "Stop (1er signal)";
+          boltTick();
+        } else {
+          boltOn = false; cancelAnimationFrame(boltRaf);
+          const sc = Number(((performance.now() - boltStart) / 1000).toFixed(1));
+          btn.textContent = "Démarrer BOLT";
+          if (sc >= 2) {
+            db.bolts.push({ dateISO: new Date().toISOString(), score: sc });
+            saveDB(); renderBolt();
+            const msg = sc < 15 ? "Sensibilité CO₂ élevée : privilégie La Voie du Calme."
+                      : sc < 25 ? "Score intermédiaire : pratique Point Zéro 5 min/jour."
+                      : "Excellente tolérance au CO₂ et efficacité respiratoire.";
+            document.getElementById("bolt-advice").textContent = `Score ${sc} s — ${msg}`;
+          }
+        }
+      });
+      document.getElementById("btn-bolt-reset").addEventListener("click", () => {
+        boltOn = false; cancelAnimationFrame(boltRaf);
+        document.getElementById("bolt-display").textContent = "0.0 s";
+        document.getElementById("btn-bolt-toggle").textContent = "Démarrer BOLT";
+      });
+      function renderBolt() {
+        const svg = document.getElementById("bolt-svg");
+        const pts = db.bolts.slice(-14);
+        if (!pts.length) {
+          svg.innerHTML = `<text x="150" y="42" text-anchor="middle" fill="#646B7D" font-size="11">Aucun test BOLT enregistré</text>`;
+          return;
+        }
+        const max = Math.max(40, ...pts.map((p) => p.score));
+        const cs = pts.map((p, i) => ({
+          x: pts.length === 1 ? 150 : 16 + (i / (pts.length - 1)) * 268,
+          y: 66 - (p.score / max) * 52
+        }));
+        svg.innerHTML = `<polyline fill="none" stroke="var(--accent-1)" stroke-width="2.2" points="${cs.map((c) => `${c.x},${c.y}`).join(" ")}" />`
+          + cs.map((c) => `<circle cx="${c.x}" cy="${c.y}" r="3.2" fill="var(--accent-1)"/>`).join("");
+      }
+
+      // Calibration & Séquences
+      let calibSec = db.resonance || 5.0;
+      document.querySelectorAll("#calib-pills .pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          calibSec = Number(b.dataset.sec);
+          document.querySelectorAll("#calib-pills .pill").forEach((x) => x.classList.toggle("active", x === b));
+        });
+      });
+      document.getElementById("btn-calib-test").addEventListener("click", () => {
+        prepareSession({
+          name: `Calibration ${calibSec.toFixed(1)}s`,
+          blocks: [{ proto: { id: "cal", name: `Test ${calibSec}s`, palette: "point-zero", vis: "orbe", phases: { inhale1: calibSec, inhale2: 0, holdFull: 0, exhale: calibSec, holdEmpty: 0 } }, durSec: 120 }]
+        });
+      });
+      document.getElementById("btn-calib-save").addEventListener("click", () => {
+        db.resonance = calibSec; saveDB(); renderSouffle();
+        showToast(`Point Zéro calibré à ${calibSec.toFixed(1)}s / ${calibSec.toFixed(1)}s`);
+      });
+
+      let draftSeq = [];
+      function renderLaboSeq() {
+        const rituals = getRituals();
+        document.getElementById("seq-proto").innerHTML = rituals.map((r) => `<option value="${r.id}">${r.name}</option>`).join("");
+        document.getElementById("seq-draft-chips").innerHTML = draftSeq.map((b, i) => {
+          const r = rituals.find((x) => x.id === b.id);
+          return `<span class="step-chip">${i + 1}. ${b.min}m ${r ? r.name : ""}</span>`;
+        }).join("");
+
+        const list = document.getElementById("custom-seq-list");
+        list.innerHTML = "";
+        db.customSequences.forEach((s) => {
+          const row = document.createElement("div");
+          row.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:8px 10px; background:rgba(255,255,255,0.04); border-radius:12px;";
+          row.innerHTML = `<span style="font-size:0.84rem;"><strong>${s.name}</strong> (${s.blocks.reduce((a, b) => a + b.min, 0)}m)</span><button class="btn-primary" style="padding:6px 12px; font-size:0.76rem;">Lancer</button>`;
+          row.querySelector("button").addEventListener("click", () => {
+            prepareSession({
+              name: s.name,
+              blocks: s.blocks.map((b) => ({ proto: rituals.find((x) => x.id === b.id) || rituals[0], durSec: b.min * 60 }))
+            });
+          });
+          list.appendChild(row);
+        });
+      }
+      document.getElementById("btn-seq-add").addEventListener("click", () => {
+        draftSeq.push({ id: document.getElementById("seq-proto").value, min: Math.max(1, Number(document.getElementById("seq-min").value) || 3) });
+        renderLaboSeq();
+      });
+      document.getElementById("btn-seq-save").addEventListener("click", () => {
+        if (!draftSeq.length) { showToast("Ajoute au moins un bloc."); return; }
+        db.customSequences.unshift({ name: document.getElementById("seq-name").value.trim() || "Ma Routine", blocks: [...draftSeq] });
+        draftSeq = []; document.getElementById("seq-name").value = "";
+        saveDB(); renderLaboSeq(); showToast("Routine sauvegardée");
+      });
+
+      // Onglet Journal & Heatmap
+      function renderJournal() {
+        const s = db.sessions;
+        document.getElementById("kpi-sess").textContent = s.length;
+        document.getElementById("kpi-mins").textContent = s.reduce((a, b) => a + (b.minutes || 0), 0);
+        const days = new Set(s.map((x) => x.dateISO.slice(0, 10)));
+        let streak = 0; const d = new Date();
+        while (days.has(d.toISOString().slice(0, 10))) { streak++; d.setDate(d.getDate() - 1); }
+        document.getElementById("kpi-streak").textContent = streak + " j";
+        const deltas = s.filter((x) => typeof x.delta === "number").map((x) => x.delta);
+        document.getElementById("kpi-delta").textContent = deltas.length ? ((deltas.reduce((a, b) => a + b, 0) / deltas.length) >= 0 ? "+" : "") + (deltas.reduce((a, b) => a + b, 0) / deltas.length).toFixed(1) : "—";
+
+        const hm = document.getElementById("heatmap-grid");
+        hm.innerHTML = "";
+        const byDay = {};
+        s.forEach((x) => { const k = x.dateISO.slice(0, 10); byDay[k] = (byDay[k] || 0) + (x.minutes || 0); });
+        const today = new Date();
+        for (let i = 111; i >= 0; i--) {
+          const dt = new Date(today); dt.setDate(today.getDate() - i);
+          const k = dt.toISOString().slice(0, 10);
+          const m = byDay[k] || 0;
+          const cell = document.createElement("div");
+          cell.className = "hm-cell";
+          cell.dataset.lvl = m === 0 ? 0 : m < 5 ? 1 : m < 10 ? 2 : m < 20 ? 3 : 4;
+          cell.addEventListener("click", () => { document.getElementById("hm-info").textContent = `${k} · ${m} min`; });
+          hm.appendChild(cell);
+        }
+
+        const q = (document.getElementById("journal-filter").value || "").toLowerCase();
+        const list = document.getElementById("journal-entries");
+        const filtered = s.filter((x) => !q || x.name.toLowerCase().includes(q) || (x.note || "").toLowerCase().includes(q) || (x.emotion || "").toLowerCase().includes(q));
+        list.innerHTML = filtered.slice(0, 20).map((x) => {
+          const dt = new Date(x.dateISO).toLocaleDateString("fr-FR", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+          return `<div style="padding:10px; border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid var(--border-subtle);">
+            <div style="display:flex; justify-content:space-between;">
+              <strong>${x.name}</strong><span class="tabular" style="color:var(--text-muted); font-size:0.75rem;">${dt}</span>
+            </div>
+            <div style="color:var(--text-secondary); font-size:0.76rem; margin-top:2px;">
+              ${x.minutes} min ${x.delta != null ? `· Calme ${x.delta >= 0 ? "+" : ""}${x.delta}` : ""} ${x.emotion ? `· ${x.emotion}` : ""}
+            </div>
+            ${x.note ? `<div class="serif" style="font-style:italic; margin-top:5px; color:var(--text-primary);">« ${x.note} »</div>` : ""}
+          </div>`;
+        }).join("") || `<div style="color:var(--text-muted);">Tes séances et synchronicités apparaîtront ici.</div>`;
+      }
+      document.getElementById("journal-filter").addEventListener("input", renderJournal);
+
+      /* ========================================================================
+         8. INTERACTIONS, CHECK-IN, VERROUILLAGE POCHE & NAVIGATION
+         ======================================================================== */
+      let ciCb = null;
+      function openCheckin(mode, cb) {
+        ciCb = cb;
+        document.getElementById("ci-title").textContent = mode === "pre" ? "État avant la pratique" : "Bilan & Synchronicité";
+        document.getElementById("ci-slider").value = mode === "pre" ? 5 : 8;
+        document.getElementById("ci-val").textContent = document.getElementById("ci-slider").value;
+        document.getElementById("ci-post-fields").style.display = mode === "post" ? "block" : "none";
+        document.getElementById("ci-note").value = "";
+        document.getElementById("modal-checkin").classList.add("open");
+      }
+      document.getElementById("ci-slider").addEventListener("input", (e) => { document.getElementById("ci-val").textContent = e.target.value; });
+      document.getElementById("btn-ci-ok").addEventListener("click", () => {
+        document.getElementById("modal-checkin").classList.remove("open");
+        if (ciCb) ciCb(Number(document.getElementById("ci-slider").value), document.getElementById("ci-emotion").value, document.getElementById("ci-note").value);
+      });
+      document.getElementById("btn-ci-skip").addEventListener("click", () => {
+        document.getElementById("modal-checkin").classList.remove("open");
+        if (ciCb) ciCb(null, "", "");
+      });
+
+      // Verrouillage Poche tactile (Glisser pour déverrouiller)
+      const thumb = document.getElementById("slide-thumb");
+      const track = document.getElementById("slide-track");
+      let dragging = false, startX = 0;
+      thumb.addEventListener("pointerdown", (e) => { dragging = true; startX = e.clientX; thumb.setPointerCapture(e.pointerId); });
+      thumb.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const max = track.clientWidth - 58;
+        const dx = Math.max(0, Math.min(max, e.clientX - startX));
+        thumb.style.transform = `translateX(${dx}px)`;
+        if (dx >= max * 0.88) {
+          dragging = false;
+          thumb.style.transform = "translateX(0)";
+          document.getElementById("pocket-lock").classList.remove("open");
+        }
+      });
+      thumb.addEventListener("pointerup", () => { dragging = false; thumb.style.transform = "translateX(0)"; });
+
+      document.getElementById("btn-pocket-lock").addEventListener("click", () => {
+        document.getElementById("pocket-lock").classList.add("open");
+      });
+
+      // Contrôles de la scène
+      function resetDim() {
+        const st = document.getElementById("cinema-stage");
+        st.classList.remove("dimmed");
+        clearTimeout(eng.dimTimer);
+        if (eng.eyesClosed && eng.active) eng.dimTimer = setTimeout(() => st.classList.add("dimmed"), 4500);
+      }
+      document.getElementById("cinema-stage").addEventListener("pointerdown", (e) => {
+        if (eng.zen) { eng.zen = false; document.getElementById("cinema-stage").classList.remove("zen-hidden", "fullscreen-zen"); setTimeout(resizeCanvas, 50); return; }
+        if (e.target === canvas && eng.active) { document.getElementById("btn-play-pause").click(); }
+        resetDim();
+      });
+      document.getElementById("btn-stage-close").addEventListener("click", abortSession);
+      document.getElementById("btn-stage-zen").addEventListener("click", (e) => {
+        e.stopPropagation(); eng.zen = true;
+        document.getElementById("cinema-stage").classList.add("zen-hidden", "fullscreen-zen");
+        setTimeout(resizeCanvas, 50);
+      });
+      document.getElementById("btn-quick-zen").addEventListener("click", () => {
+        eng.zen = true;
+        document.getElementById("cinema-stage").classList.add("session-open", "zen-hidden", "fullscreen-zen");
+        setTimeout(resizeCanvas, 50);
+      });
+      document.getElementById("btn-play-pause").addEventListener("click", () => {
+        if (!eng.active) {
+          const pz = getRituals()[0];
+          prepareSession({ name: pz.name, blocks: [{ proto: pz, durSec: globalMin * 60, palette: pz.palette, vis: eng.vis }] });
+          return;
+        }
+        eng.paused = !eng.paused;
+        document.getElementById("btn-play-pause").textContent = eng.paused ? "Reprendre" : "Pause";
+      });
+      document.getElementById("btn-vis-cycle").addEventListener("click", () => {
+        eng.vis = VIS_MODES[(VIS_MODES.indexOf(eng.vis) + 1) % VIS_MODES.length];
+        document.getElementById("btn-vis-cycle").textContent = VIS_LABELS[eng.vis];
+      });
+      function adjPace(d) {
+        eng.paceOffset = Math.max(-2.5, Math.min(3.5, eng.paceOffset + d));
+        if (eng.active) { eng.phases = buildPhases(eng.blocks[eng.blockIdx].proto, eng.paceOffset); updateStageHeader(); }
+      }
+      document.getElementById("btn-pace-down").addEventListener("click", () => adjPace(-0.5));
+      document.getElementById("btn-pace-up").addEventListener("click", () => adjPace(0.5));
+      document.getElementById("btn-next-step").addEventListener("click", () => {
+        if (eng.blockIdx + 1 < eng.blocks.length) applyBlock(eng.blockIdx + 1);
+        else finishSession();
+      });
+      document.getElementById("btn-eyes-closed").addEventListener("click", (e) => {
+        eng.eyesClosed = !eng.eyesClosed;
+        e.currentTarget.classList.toggle("active", eng.eyesClosed);
+        resetDim();
+      });
+
+      // Durée globale & Atelier
+      document.querySelectorAll("#duration-pills .pill").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#duration-pills .pill").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          globalMin = Number(b.dataset.min);
+        });
+      });
+      function updateAtelier() {
+        const i1 = +document.getElementById("s-i1").value, i2 = +document.getElementById("s-i2").value,
+              hf = +document.getElementById("s-hf").value, ex = +document.getElementById("s-ex").value,
+              he = +document.getElementById("s-he").value, dur = +document.getElementById("s-dur").value;
+        document.getElementById("v-i1").textContent = i1.toFixed(1) + " s";
+        document.getElementById("v-i2").textContent = i2.toFixed(1) + " s";
+        document.getElementById("v-hf").textContent = hf.toFixed(1) + " s";
+        document.getElementById("v-ex").textContent = ex.toFixed(1) + " s";
+        document.getElementById("v-he").textContent = he.toFixed(1) + " s";
+        document.getElementById("v-dur").textContent = dur + " min";
+        const cyc = i1 + i2 + hf + ex + he;
+        document.getElementById("custom-summary").textContent = `Cycle ${cyc.toFixed(1)}s · ${(60 / cyc).toFixed(1)} / min`;
+      }
+      ["s-i1", "s-i2", "s-hf", "s-ex", "s-he", "s-dur"].forEach((id) => document.getElementById(id).addEventListener("input", updateAtelier));
+      document.getElementById("btn-launch-custom").addEventListener("click", () => {
+        const proto = {
+          id: "custom", name: "Atelier du Souffle", palette: "point-zero", vis: "orbe",
+          phases: { inhale1: +document.getElementById("s-i1").value, inhale2: +document.getElementById("s-i2").value, holdFull: +document.getElementById("s-hf").value, exhale: +document.getElementById("s-ex").value, holdEmpty: +document.getElementById("s-he").value }
+        };
+        prepareSession({ name: proto.name, blocks: [{ proto, durSec: (+document.getElementById("s-dur").value) * 60 }] });
+      });
+
+      // Mixeur, OLED & Préférences
+      document.getElementById("btn-open-mixer").addEventListener("click", () => document.getElementById("modal-mixer").classList.add("open"));
+      document.getElementById("btn-close-mixer").addEventListener("click", () => document.getElementById("modal-mixer").classList.remove("open"));
+      document.getElementById("sl-master").addEventListener("input", (e) => { db.audio.master = +e.target.value; document.getElementById("lbl-master").textContent = Math.round(db.audio.master * 100) + "%"; audio.applyMixer(); saveDB(); });
+      document.getElementById("sl-ocean").addEventListener("input", (e) => { db.audio.ocean = +e.target.value; document.getElementById("lbl-ocean").textContent = Math.round(db.audio.ocean * 100) + "%"; saveDB(); });
+      document.getElementById("sel-cue").addEventListener("change", (e) => { db.audio.cue = e.target.value; saveDB(); });
+      document.getElementById("sel-bin").addEventListener("change", (e) => { db.audio.binaural = e.target.value; audio.setBinaural(eng.blocks[eng.blockIdx]?.binauralHz || 10); saveDB(); });
+      document.getElementById("sl-bin").addEventListener("input", (e) => { db.audio.binVol = +e.target.value; document.getElementById("lbl-bin").textContent = Math.round(db.audio.binVol * 100) + "%"; audio.applyMixer(); saveDB(); });
+
+      function toggleOled(force) {
+        db.oledRed = typeof force === "boolean" ? force : !db.oledRed;
+        document.body.classList.toggle("oled-red", db.oledRed);
+        document.getElementById("btn-toggle-oled").classList.toggle("active", db.oledRed);
+        document.getElementById("meta-theme-color").setAttribute("content", db.oledRed ? "#000000" : "#05060B");
+        saveDB();
+      }
+      document.getElementById("btn-toggle-oled").addEventListener("click", () => toggleOled());
+
+      function syncSwitches() {
+        document.getElementById("sw-checkin").classList.toggle("on", db.checkin);
+        document.getElementById("sw-voice").classList.toggle("on", db.voice);
+        document.getElementById("sw-voice-mixer").classList.toggle("on", db.voice);
+        document.getElementById("sw-haptic").classList.toggle("on", db.haptic);
+      }
+      document.getElementById("sw-checkin").addEventListener("click", () => { db.checkin = !db.checkin; syncSwitches(); saveDB(); });
+      document.getElementById("sw-voice").addEventListener("click", () => { db.voice = !db.voice; syncSwitches(); saveDB(); });
+      document.getElementById("sw-voice-mixer").addEventListener("click", () => { db.voice = !db.voice; syncSwitches(); saveDB(); });
+      document.getElementById("sw-haptic").addEventListener("click", () => { db.haptic = !db.haptic; syncSwitches(); saveDB(); });
+
+      // Export / Import JSON
+      document.getElementById("btn-export").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `spira-karma-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        showToast("Sauvegarde exportée");
+      });
+      document.getElementById("btn-import").addEventListener("click", () => document.getElementById("file-import").click());
+      document.getElementById("file-import").addEventListener("change", (e) => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try { db = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(r.result) }; saveDB(); bootUI(); showToast("Données importées"); }
+          catch { showToast("Fichier JSON invalide"); }
+        };
+        r.readAsText(f);
+      });
+
+      // Navigation des 5 onglets
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const t = btn.dataset.tab;
+          document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+          document.getElementById("view-" + t).classList.add("active");
+          document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("active", b.dataset.tab === t));
+          if (t === "journal") renderJournal();
+          if (t === "labo") { renderBolt(); renderLaboSeq(); }
+        });
+      });
+
+      let toastT = null;
+      function showToast(m) {
+        const el = document.getElementById("toast");
+        el.textContent = m; el.classList.add("show");
+        clearTimeout(toastT);
+        toastT = setTimeout(() => el.classList.remove("show"), 3000);
+      }
+
+      function bootUI() {
+        document.getElementById("ci-emotion").innerHTML = EMOTIONS.map((e) => `<option value="${e}">${e}</option>`).join("");
+        toggleOled(db.oledRed);
+        syncSwitches();
+        updateAtelier();
+        renderSouffle();
+        renderParcours();
+        renderPotentials();
+        renderBolt();
+        renderLaboSeq();
+        renderJournal();
+        resizeCanvas();
+      }
+
+      window.onload = function () {
+        initPWA();
+        bootUI();
+        requestAnimationFrame(mainLoop);
+      };
+    })();
+  </script>
+</body>
+</html>
